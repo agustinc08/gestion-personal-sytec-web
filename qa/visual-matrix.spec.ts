@@ -367,9 +367,7 @@ async function expectNoHorizontalOverflow(page: Page, width: number, section = '
     const culprits = [...document.querySelectorAll('main *')].filter((element) => {
       const box = element.getBoundingClientRect();
       return box.right > window.innerWidth + 1 && !element.closest('.overflow-x-auto, .overflow-hidden');
-    }).slice(0, 8).map((element) => [element.tagName, element.className instanceof SVGAnimatedString
-      ? element.className.baseVal
-      : String(element.className), Math.round(element.getBoundingClientRect().right)]);
+    }).slice(0, 8).map((element) => [element.tagName, element.getAttribute('class'), Math.round(element.getBoundingClientRect().right)]);
     return [{ fullWidth, viewport: window.innerWidth, culprits }];
   }), { message: `horizontal document overflow at ${width}px in ${section}`, timeout: 2000 }).toEqual([]);
 }

@@ -142,7 +142,13 @@ async function installApiFixtures(page: Page, role: typeof roles[number], mustCh
 
 test('employee edits only recent work logs and saves through PATCH', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await installApiFixtures(page, 'EMPLOYEE', false, undefined, { delayMs: 500 });
+  const weekday = new Date(fixtureToday + 'T12:00:00Z').getUTCDay();
+  const daysSinceSaturday = (weekday + 1) % 7;
+  const recentWeekend = formatDateOnlyArgentina(addDaysDateOnly(fixtureToday, -daysSinceSaturday));
+  const recentWeekendLogs = workLogs.map((entry, index) => index === 0
+    ? { ...entry, date: recentWeekend }
+    : { ...entry });
+  await installApiFixtures(page, 'EMPLOYEE', false, undefined, { delayMs: 500, workLogs: recentWeekendLogs });
   await page.addInitScript(() => localStorage.setItem('gestion-sytec-theme', 'light'));
   await page.goto('/gestion-personal-sytec/');
   await page.getByLabel(/CUIL del Agente/i).fill('20-00000001-1');

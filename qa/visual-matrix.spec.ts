@@ -360,9 +360,18 @@ test('employee bootstrap requests only bounded worklog, license, and attendance 
   console.info(`EMPLOYEE bootstrap GET ${requests.length}: ${[...new Set(requests.map((request) => request.split('?')[0]))].join(', ')}`);
 });
 
-async function expectNoHorizontalOverflow(page: Page, width: number) {
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-  expect(overflow, `horizontal document overflow at ${width}px`).toBe(false);
+async function expectNoHorizontalOverflow(page: Page, width: number, section = 'inicio') {
+  await expect.poll(async () => page.evaluate(() => {
+    const fullWidth = document.documentElement.scrollWidth;
+    if (fullWidth <= window.innerWidth + 1) return [];
+    const culprits = [...document.querySelectorAll('main *')].filter((element) => {
+      const box = element.getBoundingClientRect();
+      return box.right > window.innerWidth + 1 && !element.closest('.overflow-x-auto, .overflow-hidden');
+    }).slice(0, 8).map((element) => [element.tagName, element.className instanceof SVGAnimatedString
+      ? element.className.baseVal
+      : String(element.className), Math.round(element.getBoundingClientRect().right)]);
+    return [{ fullWidth, viewport: window.innerWidth, culprits }];
+  }), { message: `horizontal document overflow at ${width}px in ${section}`, timeout: 2000 }).toEqual([]);
 }
 
 const luminance = (rgb: string) => {
@@ -408,8 +417,7 @@ for (const role of roles) {
         for (const label of sections) {
           const button = page.getByRole('button', { name: new RegExp(label, 'i') }).first();
           await button.click();
-          await page.waitForTimeout(100);
-          await expectNoHorizontalOverflow(page, width);
+          await expectNoHorizontalOverflow(page, width, label);
           await expect(page.locator('main')).toBeVisible();
         }
 

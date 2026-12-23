@@ -553,7 +553,7 @@ export default function App() {
               <p className="text-[10px] text-slate-400 mt-0.5 sm:mt-0">CUIL de Acceso: <span className="font-mono">{currentEmployee.cuil}</span> | Dependencia: {currentEmployee.dependency}</p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center justify-end gap-3">
+          <div className="relative flex w-full min-w-0 flex-wrap items-center justify-end gap-3 sm:w-auto">
             <GlobalSearch />
             <button type="button" onClick={() => setHelpOpen(true)} className="rounded-xl border border-slate-700 bg-slate-800 p-2.5" title="Ayuda"><CircleHelp className="h-4 w-4" /></button>
             <NotificationBell refreshKey={currentUser?.id} />

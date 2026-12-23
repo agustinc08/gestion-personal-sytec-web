@@ -1020,16 +1020,16 @@ export default function AdminDashboard({
           <p className="text-gray-500 text-sm mt-1">Supervisa fichadas diarias, licencias solicitadas por Ley y avance de proyectos.</p>
         </div>
 
-        <div className="flex gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100 w-full md:w-auto">
-          <div className="text-center px-4 border-r border-slate-200">
+        <div className="grid w-full grid-cols-3 items-center gap-2 rounded-2xl border border-slate-100 bg-slate-50 p-3 sm:p-4 md:w-auto">
+          <div className="min-w-0 border-r border-slate-200 px-1 text-center md:px-2">
             <span className="text-[10px] uppercase font-bold text-slate-400 block">Empleados</span>
             <span className="text-xl font-bold font-mono text-slate-800">{summary?.employeesActive ?? employees.length}</span>
           </div>
-          <div className="text-center px-4 border-r border-slate-200">
+          <div className="min-w-0 border-r border-slate-200 px-1 text-center md:px-2">
             <span className="text-[10px] uppercase font-bold text-slate-400 block">Proyectos</span>
             <span className="text-xl font-bold font-mono text-indigo-700">{summary?.projectsTotal ?? projects.length}</span>
           </div>
-          <div className="text-center px-4">
+          <div className="min-w-0 px-1 text-center md:px-2">
             <span className="text-[10px] uppercase font-bold text-slate-400 block">Lic. Pendientes</span>
             <span className="text-xl font-bold font-mono text-rose-600">
               {summary?.pendingLicenses ?? licenseRequests.length}
